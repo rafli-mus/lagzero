@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="id.lagzero.app"
+    android:versionCode="9"
+    android:versionName="1.8.0">
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+
+    <!-- Izin minimal: hanya untuk pengujian & status jaringan. Lihat docs/ANDROID_LIMITATIONS.md -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- Hanya meminta WifiLock performa tinggi saat sesi (tanpa izin runtime tambahan). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Untuk tombol "Update" di dalam aplikasi (memasang APK baru; tetap butuh konfirmasi pengguna). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Deklarasi paket game yang didukung (Android 11+ package visibility). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <package android:name="com.tencent.ig" />            <!-- PUBG Mobile -->
+        <package android:name="com.pubg.imobile" />          <!-- PUBG Mobile (BGMI/region) -->
+        <package android:name="com.mobile.legends" />        <!-- Mobile Legends -->
+        <package android:name="com.dts.freefireth" />        <!-- Free Fire -->
+        <package android:name="com.dts.freefiremax" />       <!-- Free Fire MAX -->
+        <package android:name="com.roblox.client" />         <!-- Roblox -->
+        <package android:name="com.activision.callofduty.shooter" /> <!-- CODM -->
+        <package android:name="com.miHoYo.GenshinImpact" />  <!-- Genshin Impact -->
+        <package android:name="com.HoYoverse.Nap" />         <!-- (contoh lain HoYo) -->
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
+        android:hardwareAccelerated="true">
+
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="id.lagzero.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme.Splash"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,10 @@
+# kunci penandatangan — JANGAN di-upload
+*.keystore
+*.jks
+keystore.properties
+# hasil build
+app/build/
+app/dist/
+*.apk
+*.idsig
+node_modules/
